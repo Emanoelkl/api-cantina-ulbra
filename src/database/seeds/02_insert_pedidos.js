@@ -3,8 +3,6 @@
  * @returns { Promise<void> }
  */
 exports.seed = async function (knex) {
-  // Deletes ALL existing entries
-  await knex("pedidos").del();
   await knex("pedidos").insert([
     { aluno_nome: "Emanoel", produto_id: 2, quantidade: 2, valor_total: 24.0 },
     { aluno_nome: "Max", produto_id: 1, quantidade: 2, valor_total: 20.0 },

@@ -10,7 +10,8 @@ exports.up = function (knex) {
       .integer("produto_id")
       .notNullable()
       .references("id")
-      .inTable("produtos");
+      .inTable("produtos")
+      .onDelete("RESTRICT");
     table.integer("quantidade").notNullable();
     table.timestamps(true, true);
     table.decimal("valor_total", 8, 2).notNullable();

@@ -16,6 +16,11 @@ module.exports = {
     seeds: {
       directory: path.resolve(__dirname, "src", "database", "seeds"),
     },
+    pool: {
+      afterCreate: (conn, cb) => {
+        conn.run("PRAGMA foreign_keys = ON", cb);
+      },
+    },
   },
 
   staging: {
