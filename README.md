@@ -1,6 +1,6 @@
-# API de Controle de Produtos, Pedidos e Relatórios
+# API CANTINA ULBRA
 
-API REST desenvolvida para gerenciar produtos, pedidos (com controle automático de estoque) e relatórios gerenciais de vendas.
+API REST desenvolvida com o objetivo de construir o back-end de uma aplicação real, aplicando na prática: Express com rotas isoladas via express.Router(), Knex.js como Query Builder, migrations, seeds, relacionamento entre tabelas, validação de regras de negócio, transações e relatórios com agregação.
 
 Feito por **[Emanoel Espindola Ramires](https://github.com/Emanoelkl)**
 
@@ -71,7 +71,7 @@ As transações (`knex.transaction`) foram utilizadas para garantir a **atomicid
 
 | Método   | Rota                | Descrição                                                                          | Exemplo de Requisição                                                                     | Exemplo de Resposta                                                                                              |
 | :------- | :------------------ | :--------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
-| `GET`    | `/api/produtos`     | Lista todos os produtos com filtros opcionais (`?categoria=...&ativo=true`).       | `GET /api/produtos?categoria=Lanches&ativo=true`                                          | **200 OK**<br>`[{"id": 1, "nome": "Coxinha", "categoria": "Salgados", "preco": 6.5, "estoque": 20, "ativo": 1}]` |
+| `GET`    | `/api/produtos`     | Lista todos os produtos com filtros opcionais (`?categoria=...&ativo=true`).       | `GET /api/produtos?categoria=Salgados&ativo=true`                                         | **200 OK**<br>`[{"id": 1, "nome": "Coxinha", "categoria": "Salgados", "preco": 6.5, "estoque": 20, "ativo": 1}]` |
 | `GET`    | `/api/produtos/:id` | Retorna um produto específico pelo ID. Retorna `404` se não existir.               | `GET /api/produtos/1`                                                                     | **200 OK**<br>`{"id": 1, "nome": "Coxinha", "categoria": "Salgados", "preco": 6.5, "estoque": 20, "ativo": 1}`   |
 | `POST`   | `/api/produtos`     | Cria um novo produto. Valida campos obrigatórios (`400`) e nome duplicado (`409`). | **Body:**<br>`{"nome": "Refri", "categoria": "Bebidas", "preco": 8.0, "estoque": 15}`     | **201 Created**<br>`{"id": 2, "nome": "Refri", "categoria": "Bebidas", "preco": 8.0, "estoque": 15, "ativo": 1}` |
 | `PUT`    | `/api/produtos/:id` | Atualiza os dados de um produto existente, incluindo o status `ativo`.             | **Body:**<br>`{"nome": "Coxinha de Frango", "preco": 7.0, "estoque": 25, "ativo": false}` | **200 OK**<br>`{"id": 1, "nome": "Coxinha de Frango", "preco": 7.0, "estoque": 25, "ativo": 0}`                  |
