@@ -1,5 +1,7 @@
 @baseUrl = http://localhost:4000/api
 
+/// ROTA /PRODUTOS
+
 ### 1. Rota GET - Listar Todos
 GET {{baseUrl}}/produtos
 
@@ -30,6 +32,35 @@ Content-Type: application/json
 ###
 
 ### 5. Rota DELETE - Removendo Dados
-DELETE  {{baseUrl}}/produtos/7
+DELETE  {{baseUrl}}/produtos/1
+
+###
+
+/// ROTA /PEDIDOS
+
+### 1. Rota GET - Listar Todos
+GET {{baseUrl}}/pedidos
+
+###
+
+### 2. Rota GET - buscar por id
+GET {{baseUrl}}/pedidos/1
+
+###
+
+### 3. Rota POST - Inserindo Dados
+POST  {{baseUrl}}/pedidos
+Content-Type: application/json
+
+{
+    "aluno_nome": "Will",
+    "produto_id": 4,
+    "quantidade": 2
+}
+
+###
+
+### 4. Rota DELETE - Removendo Dados
+DELETE  {{baseUrl}}/pedidos/2
 
 ###

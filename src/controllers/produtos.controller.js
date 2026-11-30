@@ -34,10 +34,10 @@ module.exports = {
         return res.status(409).json({ erro: "produto ja existe" });
       }
       const [id] = await db("produtos").insert({
-        nome: nome,
-        categoria: categoria,
-        preco: preco,
-        estoque: estoque,
+        nome,
+        categoria,
+        preco,
+        estoque,
       });
       return res.status(201).json({ message: "produto criado", nome });
     } catch (error) {
