@@ -3,7 +3,16 @@ const db = require("../database/connection.js");
 module.exports = {
   async index(req, res) {
     try {
-      const pedidos = await db("pedidos").select("*");
+      const { aluno_nome } = req.query;
+      const query = db("pedidos")
+        .select("*")
+        .orderBy("id", "asc")
+        .limit(10)
+        .offset(0);
+      if (aluno_nome) {
+        query.where("aluno_nome", aluno_nome);
+      }
+      const pedidos = await query;
       return res.status(200).json(pedidos);
     } catch (error) {
       return res.status(500).json({ erro: "Erro ao buscar pedidos" });

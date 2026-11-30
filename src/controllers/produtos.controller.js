@@ -3,7 +3,20 @@ const db = require("../database/connection.js");
 module.exports = {
   async index(req, res) {
     try {
-      const produtos = await db("produtos").select("*");
+      const { categoria, ativo } = req.query;
+      const query = db("produtos")
+        .select("*")
+        .orderBy("id", "asc")
+        .limit(10)
+        .offset(0);
+      if (categoria) {
+        query.where("categoria", categoria);
+      }
+      if (ativo !== undefined) {
+        const isAtivo = ativo === "true" || ativo === "1";
+        query.where("ativo", isAtivo);
+      }
+      const produtos = await query;
       return res.status(200).json(produtos);
     } catch (error) {
       return res.status(500).json({ erro: "Erro ao buscar produtos" });
