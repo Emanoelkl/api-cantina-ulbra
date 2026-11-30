@@ -36,7 +36,7 @@ DELETE  {{baseUrl}}/produtos/1
 
 ###
 
-/// ROTA /PEDIDOS
+/// ROTA /PEDIDOS ---------------------------------
 
 ### 1. Rota GET - Listar Todos
 GET {{baseUrl}}/pedidos
@@ -62,5 +62,22 @@ Content-Type: application/json
 
 ### 4. Rota DELETE - Removendo Dados
 DELETE  {{baseUrl}}/pedidos/2
+
+###
+
+/// ROTA /RELATORIOS ----------------------------
+
+### 1. Rota GET - Vendas por Categoria
+GET {{baseUrl}}/relatorios/vendas-por-categoria
+
+###
+
+### 2. Rota GET - Top Produtos
+GET {{baseUrl}}/relatorios/top-produtos
+
+###
+
+### 3. Rota GET - Faturamento 
+GET {{baseUrl}}/relatorios/faturamento?data_inicio=2026-11-01&data_fim=2026-12-01
 
 ###
